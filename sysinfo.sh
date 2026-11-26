@@ -13,22 +13,24 @@ echo ""
 echo "Author : $author"
 echo "description : $description"
 echo ""
-echo "$sectionbreaker"
-echo ""
+
 today=$(date)
 currentuser=$(whoami)
 echo "General Information"
 echo "$sectionbreaker"
 echo "Date : $today"
 echo "User : $currentuser"
+echo ""
+echo "System Info"
+echo "$sectionbreaker"
 
 #gather system details
-kernelname=$(uname -s)
-kernelv=$(uname -r)
-machinea=$(uname -m)
+kernel_name=$(uname -s)
+kernel_version=$(uname -r)
+machine_architecture=$(uname -m)
 hostname=$(uname -n)
 
-echo "Kernel : $kernelname"
-echo "Kernel Version : $kernelv"
-echo "Architecture : $machinea"
-echo "Network Name : $hostname"
+printf "%-8s: %s\n" "Kernel" "$kernel_name"
+printf "%-8s: %s\n" "Kernel version" "$kernel_version"
+printf "%-8s: %s\n" "Architecture" "$machine_architecture"
+printf "%-8s: %s\n" "Network Name" "$hostname"
