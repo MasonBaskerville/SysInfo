@@ -34,3 +34,40 @@ printf "%-8s: %s\n" "Kernel" "$kernel_name"
 printf "%-8s: %s\n" "Kernel version" "$kernel_version"
 printf "%-8s: %s\n" "Architecture" "$machine_architecture"
 printf "%-8s: %s\n" "Network Name" "$hostname"
+
+#CPU details
+echo -e "\nCPU Details"
+echo "$sectionbreaker"
+model_name=$(lscpu | grep "Model name")
+cores=$(lscpu | grep "Core(s)")
+threads=$(lscpu | grep "Thread(s) per core")
+l2_cache=$(lscpu | grep "L2 cache")
+l3_cache=$(lscpu | grep "L3 cache")
+printf "%s\n" "$model_name"
+printf "%s\n" "$cores"
+printf "%s\n" "$threads"
+printf "%s\n" "$l2_cache"
+printf "%s\n" "$l3_cache"
+echo "$sectionbreaker"
+
+#RAM details
+echo -e "\nRAM Info"
+echo "$sectionbreaker"
+total=$(free -h | grep -E "total|Mem")
+printf "%s\n" "$total"
+echo "$sectionbreaker"
+
+#Storage details
+echo -e "\nStorage Info"
+echo "$sectionbreaker"
+size=$(df -h --output=size / | tail -n +2)
+used=$(df -h --output=used / | tail -n +2)
+left=$(df -h --output=avail / | tail -n +2)
+percent=$(df -h --output=pcent / | tail -n +2)
+printf "%-8s: %s\n" "Size: " "$size"
+printf "%-8s: %s\n" "Used: " "$used"
+printf "%-8s: %s\n" "Remaining: ""$left"
+printf "%-8s: %s\n"  "Percentage used: ""$percent"
+
+echo "$sectionbreaker"
+
