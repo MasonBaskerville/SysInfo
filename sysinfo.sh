@@ -29,8 +29,10 @@ kernel_name=$(uname -s)
 kernel_version=$(uname -r)
 machine_architecture=$(uname -m)
 hostname=$(uname -n)
+operating_system=$(cat /etc/os-release | grep "PRETTY_NAME" | cut -d= -f2 | tr -d '"')
 
 printf "%-8s: %s\n" "Kernel" "$kernel_name"
+printf "%-8s: %s\n" "OS" "$operating_system"
 printf "%-8s: %s\n" "Kernel version" "$kernel_version"
 printf "%-8s: %s\n" "Architecture" "$machine_architecture"
 printf "%-8s: %s\n" "Network Name" "$hostname"
@@ -66,8 +68,11 @@ left=$(df -h --output=avail / | tail -n +2)
 percent=$(df -h --output=pcent / | tail -n +2)
 printf "%-8s: %s\n" "Size: " "$size"
 printf "%-8s: %s\n" "Used: " "$used"
-printf "%-8s: %s\n" "Remaining: ""$left"
-printf "%-8s: %s\n"  "Percentage used: ""$percent"
-
+printf "%-8s: %s\n" "Remaining: " "$left"
+printf "%-8s: %s\n"  "Percentage used " "$percent"
 echo "$sectionbreaker"
+
+#GPU Info
+gpus=$(lspci | grep -iE "vga|3d|display" | cut -d: -f3 | tr -d '[]' )
+printf "%-8s: %s\n" "GPUS" "$gpus"
 
