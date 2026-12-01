@@ -102,14 +102,9 @@ gpu_info(){
 }
 watch(){
     while true; do
-        clear 
-        general_info
-        system_details
-        cpu_details
-        gpu_info
-        ram_info
-        storage_details
-        sleep 5
+    page=$(general_info; system_details; cpu_details; gpu_info; ram_details; storage_details)
+    clear
+    printf "%s\n" "$page"
     done
 }
 
