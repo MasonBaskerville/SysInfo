@@ -101,10 +101,17 @@ gpu_info(){
     fi
 }
 watch(){
+    tput smcup
+    trap 'tput rmcup' EXIT
+    height=$(( $(tput lines) -1 ))
+    static_text=$(general_info; system_details; cpu_details; gpu_info; )
+
     while true; do
-    page=$(general_info; system_details; cpu_details; gpu_info; ram_details; storage_details)
-    clear
-    printf "%s\n" "$page"
+        live_text=$(ram_details; storage_details;)
+        tput cup 0 0
+        printf "%s\n" "$static_text" "$live_text" | head -n "$height"
+        tput ed
+        sleep 1
     done
 }
 
