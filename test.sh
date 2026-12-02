@@ -1,8 +1,31 @@
 #!/usr/bin/env bash
-cpu_json(){
+cpu(){
     model=$(lscpu | grep "Model name" | cut -d: -f2 | sed 's/^ *//')
     cores=$(lscpu | grep "Core(s) per socket" | cut -d: -f2 | sed 's/^ *//')
     threads=$(lscpu | grep "Thread(s) per core" | cut -d: -f2 |  sed 's/^ *//')
-    printf '{"cpu_model": "%s", "Cores": %s, "threads_per_core": %s}\n' "$model" "$cores" "$threads"
+    #echo "$model"
+    #echo "$cores"
+    #echo "$threads"
+    printf "%-8s: %s\n" "model" "$model" 
+    printf "%-8s: %s\n" "cores" "$cores" 
+    printf "%-8s: %s\n" "threads" "$threads" 
 }
-cpu_json
+ram(){
+    total=$(free -m | awk '/Mem/ {print $2}')
+    used=$(free -m | awk '/Mem/ {print $3}')
+    echo $(( used * 100 / total ))
+}
+
+(
+    while true; do
+        ram
+        sleep 1
+    done
+) | yad --progress --title="demo" --width=400 --height=300
+
+#cpu | yad --text-info --title="demo" --width=400 --height=300
+#ram | yad --progress --title="demo" --width=400 --height=300
+
+
+
+#echo "hello from bash" | yad --text-info --title="demo" --width=400 --height=300
