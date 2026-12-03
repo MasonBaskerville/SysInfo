@@ -14,14 +14,18 @@ ram(){
     total=$(free -m | awk '/Mem/ {print $2}')
     used=$(free -m | awk '/Mem/ {print $3}')
     echo $(( used * 100 / total ))
+
 }
+
+cpu | yad --text-info --title="SysInfo - CPU" --width=400 --height=300 &
 
 (
     while true; do
         ram
         sleep 1
     done
-) | yad --progress --title="demo" --width=400 --height=300
+) | yad --progress --title="demo" --width=400 --height=300 &
+wait
 
 #cpu | yad --text-info --title="demo" --width=400 --height=300
 #ram | yad --progress --title="demo" --width=400 --height=300
