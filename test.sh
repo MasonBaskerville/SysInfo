@@ -1,35 +1,17 @@
 #!/usr/bin/env bash
-cpu(){
-    model=$(lscpu | grep "Model name" | cut -d: -f2 | sed 's/^ *//')
-    cores=$(lscpu | grep "Core(s) per socket" | cut -d: -f2 | sed 's/^ *//')
-    threads=$(lscpu | grep "Thread(s) per core" | cut -d: -f2 |  sed 's/^ *//')
-    #echo "$model"
-    #echo "$cores"
-    #echo "$threads"
-    printf "%-8s: %s\n" "model" "$model" 
-    printf "%-8s: %s\n" "cores" "$cores" 
-    printf "%-8s: %s\n" "threads" "$threads" 
-}
-ram(){
-    total=$(free -m | awk '/Mem/ {print $2}')
-    used=$(free -m | awk '/Mem/ {print $3}')
-    echo $(( used * 100 / total ))
+export GDK_BACKEND=x11
 
-}
+key=$(( RANDOM * $$ ))
 
-cpu | yad --text-info --title="SysInfo - CPU" --width=400 --height=300 &
+echo "this text never changes" | yad --plug="$key" --tabnum=1 --text-info & pid1=$!
 
 (
     while true; do
-        ram
+        echo "#Time: $(date +%T)"
+        echo 50
         sleep 1
     done
-) | yad --progress --title="demo" --width=400 --height=300 &
-wait
+) | yad --plug="$key" --tabnum=2 --progress & pid2=$!
 
-#cpu | yad --text-info --title="demo" --width=400 --height=300
-#ram | yad --progress --title="demo" --width=400 --height=300
-
-
-
-#echo "hello from bash" | yad --text-info --title="demo" --width=400 --height=300
+yad --paned --key="$key" --orient=vert --splitter=150 --width=400 --height=350
+kill "$pid1" "$pid2" 2>/dev/null
