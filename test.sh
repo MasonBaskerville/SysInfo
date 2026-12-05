@@ -1,26 +1,48 @@
 #!/usr/bin/env bash
 export GDK_BACKEND=x11
 
-key=$(( RANDOM * $$ ))
+key=$(( RANDOM + $$ ))
 
 ram(){
     total=$(free -m | awk '/Mem/ {print $2}')
     used=$(free -m | awk '/Mem/ {print $3}')
     percent=$(( used * 100 / total ))
-    echo "# RAM : $used MiB / $total MiB"
+    #echo "# RAM : $used MiB / $total MiB"
     echo "$percent"
 }
 cpu(){
     model_name=$(lscpu | grep "Model name" | cut -d: -f2 | sed 's/^ *//')
-    cores=$(lscpu | grep "Cores(s)" | cut -d: -f2 | sed 's/^ *//')
+    cores=$(lscpu | grep "Core(s)" | cut -d: -f2 | sed 's/^ *//')
     threads=$(lscpu | grep "Thread(s) per core" | cut -d: -f2 | sed 's/^ *//')
-    printf "%-8s: %s/n" "Model" "$model_name"
-    printf "%-8s: %s/n" "Cores" "$cores"
-    printf "%-8s: %s/n" "Threads per core" "$threads"
+    total_threads=$(( threads * cores ))
+    echo "Model : $model_name"
+    echo "Cores : $cores"
+    echo "Threads per core : $threads"
+    echo "Total Threads : $total_threads"
+
 }
-temp(){
-    cpu=$(awk '{printf "%.1f°C\n", $1/1000}' /sys/class/thermal/thermal_zone0/temp)
-    echo "$cpu"
+cpu_temp(){
+    count=0
+    for dir in /sys/class/hwmon/hwmon*; do
+        [[ -r "$dir/name" ]] || continue
+        sensor_name="$(<"$dir/name")"
+        if [[ $sensor_name == "k10temp" ]]; then
+            temperature=$(cat /sys/class/hwmon/hwmon$count/temp1_input)
+            whole=$((temperature / 1000))
+            decimal=$(((temperature % 1000) / 100))
+            printf "%d.%d°C\n" "$whole" "$decimal"
+            ((count=count))
+        elif [[ "$sensor_name" == "coretemp" ]]; then
+            temperature=$(cat /sys/class/hwmon/hwmon$count/temp1_input)
+            whole=$((temperature / 1000))
+            decimal=$(((temperature % 1000) / 100))
+            printf "%d.%d°C\n" "$whole" "$decimal"
+            ((count=count))
+        else
+            ((count++))
+            continue
+        fi
+    done
 }
 live_panel(){
     while true; do
@@ -31,7 +53,7 @@ live_panel(){
 temps_panel(){
     while true; do
     printf "\n\f\n" 
-        echo "CPU : $(temp)"
+        echo "CPU : $(cpu_temp)"
         sleep 1
     done
 }
