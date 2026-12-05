@@ -49,6 +49,11 @@ ram(){
     done
 }
 
+temp(){
+    cpu=$(sensors | grep -E "Tctl|Tdie|Package id 0" | head -n 1)
+    echo "cpu temp: $cpu"
+}
+
 static_panel(){
     gen
     echo ""
@@ -60,6 +65,7 @@ static_panel(){
 }
 live_panel(){
     ram
+
 }
 
 
@@ -68,5 +74,5 @@ static_panel | yad --plug="$key" --tabnum=1 --text-info --formatted & pid1=$!
 
 live_panel | yad --plug="$key" --tabnum=2 --progress & pid2=$!
 
-yad --paned --key="$key" --orient=hor --splitter=450 --width=1000 --height=650
+yad --paned --key="$key" --orient=hor --splitter=450 --width=1000 --height=650 --title="SysInfo"
 kill "$pid1" "$pid2" 2>/dev/null
