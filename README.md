@@ -19,13 +19,13 @@ id like to add a temperature gauge so the user knows if the temperatures are bec
 i think it would be good to add something where it warns the user about file, program or process if its using a suspicous amount of resources.
 
 # installation
--download the source code and unzip it
--you will need to download the following :
+- download the source code and unzip it
+- you will need to download the following :
 ```text
--yad
--glxinfo
--lspci
--sensors
+- yad
+- glxinfo
+- lspci
+- sensors
 ```
 
 ## arch based
@@ -42,15 +42,15 @@ the following command to install said dependencies:
 sudo apt update
 sudo apt install yad ,mesa-utils pciutils lm-sensors
 ```
--also please run "sudo sensors-detect", this is just to initialize sensors, this only needs to be done once
+- also please run "sudo sensors-detect", this is just to initialize sensors, this only needs to be done once
 
 # usage 
 
--make sure your using a bash terminal
--then go into the sysinfo directory, or where ever you have downloaded the source code and run the command shown below :
+- make sure your using a bash terminal
+- then go into the sysinfo directory, or where ever you have downloaded the source code and run the command shown below :
 ```bash
 bash sysinfo_app.sh
 ```
 
--there is multiple files, these files were used for different version and test of these versions. please feel free to use them as well to add ,change or delete. as parts of it may be found useful.
+- there is multiple files, these files were used for different version and test of these versions. please feel free to use them as well to add ,change or delete. as parts of it may be found useful.
 
