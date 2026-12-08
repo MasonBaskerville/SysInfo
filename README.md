@@ -40,7 +40,7 @@ sudo pacman -S yad mesa-utils pciutils lm_sensors
 the following command to install said dependencies:
 ```text
 sudo apt update
-sudo apt install yad ,es-utils pciutils lm-sensors
+sudo apt install yad ,mesa-utils pciutils lm-sensors
 ```
 -also please run "sudo sensors-detect", this is just to initialize sensors, this only needs to be done once
 
@@ -49,7 +49,7 @@ sudo apt install yad ,es-utils pciutils lm-sensors
 -make sure your using a bash terminal
 -then go into the sysinfo directory, or where ever you have downloaded the source code and run the command shown below :
 ```bash
-bash sysinfo_sh
+bash sysinfo_app.sh
 ```
 
 -there is multiple files, these files were used for different version and test of these versions. please feel free to use them as well to add ,change or delete. as parts of it may be found useful.
