@@ -1,5 +1,5 @@
 # SysInfo
-a system info monitor. but it shows only the really neccesary things to know. like the model, core count, temperature etc. but nothing how many threads are being used as for the daily user that is not needed.
+a system info monitor. but it shows only the really neccesary things to know. like the model, core count, temperature etc. but nothing how many threads are being used as for the daily user that is not needed. <b>LINUX ONLY</b>
 
 ## layout
 is works in 3 tabs. the first tab "sys" shows the static things, the ones which do not chnage within a given time. this would include the cpu details, storage details, system details etc.
@@ -18,7 +18,7 @@ id like to add a temperature gauge so the user knows if the temperatures are bec
 
 i think it would be good to add something where it warns the user about file, program or process if its using a suspicous amount of resources.
 
-# installation and use
+# installation
 -download the source code and unzip it
 -you will need to download the following :
 ```text
@@ -27,11 +27,30 @@ i think it would be good to add something where it warns the user about file, pr
 -lspci
 -sensors
 ```
+
+## arch based
+- here we can download all the dependencies in one command, please run the following command to install said dependencies:
+```text
+sudo pacman -S yad mesa-utils pciutils lm_sensors
+```
+- also please run "sudo sensors-detect", this is just to initilazie sensors, this only needs to be done once
+
+## ubuntu, debian, mint based
+- here we can download all the dependencies in one command, please run 
+the following command to install said dependencies:
+```text
+sudo apt update
+sudo apt install yad ,es-utils pciutils lm-sensors
+```
+-also please run "sudo sensors-detect", this is just to initialize sensors, this only needs to be done once
+
+# usage 
+
 -make sure your using a bash terminal
 -then go into the sysinfo directory, or where ever you have downloaded the source code and run the command shown below :
 ```bash
 bash sysinfo_sh
 ```
 
--there is multiple files, these files were used for diffrent version and test of these versions. please feel free to use them aswell to add ,change or delete. as parts of it may be found useful.
+-there is multiple files, these files were used for different version and test of these versions. please feel free to use them as well to add ,change or delete. as parts of it may be found useful.
 
